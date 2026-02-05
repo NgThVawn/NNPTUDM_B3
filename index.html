@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản Lý Sản Phẩm</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --success-color: #198754;
+            --danger-color: #dc3545;
+            --warning-color: #ffc107;
+            --info-color: #0dcaf0;
+            --light-bg: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Navbar Styling */
+        .navbar {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: white !important;
+            letter-spacing: 0.5px;
+        }
+
+        .navbar-brand i {
+            margin-right: 8px;
+        }
+
+        /* Main Container */
+        .main-container {
+            padding: 30px 20px;
+        }
+
+        /* Header Section */
+        .header-section {
+            margin-bottom: 30px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #212529;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .page-title i {
+            margin-right: 12px;
+            color: var(--primary-color);
+        }
+
+        .page-subtitle {
+            color: #6c757d;
+            font-size: 0.95rem;
+        }
+
+        /* Action Bar */
+        .action-bar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .action-bar-title {
+            font-weight: 600;
+            color: #212529;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #6c757d;
+        }
+
+        /* Search Cards */
+        .search-card {
+            background: white;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .search-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-color: var(--primary-color);
+        }
+
+        .search-card-title {
+            font-weight: 600;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #495057;
+        }
+
+        .search-card-title i {
+            margin-right: 6px;
+            color: var(--primary-color);
+        }
+
+        .input-group .form-control {
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .input-group .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 10px 16px;
+            white-space: nowrap;
+        }
+
+        /* Buttons */
+        .btn {
+            border-radius: 6px;
+            font-weight: 500;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #198754 0%, #157347 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #bb2d3b 100%);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, #ffc107 0%, #ffb300 100%);
+            color: #212529;
+        }
+
+        .btn-info {
+            background: linear-gradient(135deg, #0dcaf0 0%, #0dbde6 100%);
+        }
+
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 0.85rem;
+        }
+
+        /* Table Styling */
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .table {
+            margin-bottom: 0;
+        }
+
+        .table thead {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-bottom: 2px solid var(--border-color);
+        }
+
+        .table thead th {
+            color: #495057;
+            font-weight: 600;
+            padding: 16px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            vertical-align: middle;
+            border: none;
+        }
+
+        .table tbody td {
+            padding: 14px 16px;
+            vertical-align: middle;
+            border-color: var(--border-color);
+        }
+
+        .table tbody tr {
+            transition: all 0.2s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .table tbody tr:hover {
+            background-color: #f8f9fa;
+            box-shadow: inset 0 0 10px rgba(0,0,0,0.02);
+            cursor: pointer;
+        }
+
+        /* Sortable Headers */
+        .sortable-header {
+            user-select: none;
+            transition: all 0.2s ease;
+        }
+
+        .sortable-header:hover {
+            background-color: #e9ecef !important;
+            color: var(--primary-color);
+        }
+
+        .sort-icon {
+            font-size: 0.8rem;
+            margin-left: 5px;
+            opacity: 0.5;
+            transition: all 0.3s ease;
+        }
+
+        .sortable-header:hover .sort-icon {
+            opacity: 1;
+            color: var(--primary-color);
+        }
+
+        .sortable-header.active .sort-icon {
+            opacity: 1;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        /* Tooltip Styling */
+        .tooltip-inner {
+            background-color: #212529;
+            border-radius: 6px;
+            padding: 10px 12px;
+            max-width: 400px;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        .tooltip.show {
+            opacity: 1;
+        }
+
+        .bs-tooltip-top .tooltip-arrow::before,
+        .bs-tooltip-bottom .tooltip-arrow::before,
+        .bs-tooltip-left .tooltip-arrow::before,
+        .bs-tooltip-right .tooltip-arrow::before {
+            border: 6px solid transparent;
+        }
+
+        .bs-tooltip-top .tooltip-arrow::before {
+            border-top-color: #212529;
+        }
+
+        .bs-tooltip-bottom .tooltip-arrow::before {
+            border-bottom-color: #212529;
+        }
+
+        .bs-tooltip-left .tooltip-arrow::before {
+            border-left-color: #212529;
+        }
+
+        .bs-tooltip-right .tooltip-arrow::before {
+            border-right-color: #212529;
+        }
+
+        .product-id {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1rem;
+        }
+
+        .product-title {
+            font-weight: 500;
+            color: #212529;
+            max-width: 250px;
+            word-wrap: break-word;
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--success-color);
+            font-size: 1.1rem;
+        }
+
+        .product-category {
+            background-color: #e7f1ff;
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+
+        .product-image {
+            max-width: 80px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+
+        .product-image:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 6px;
+            justify-content: center;
+        }
+
+        .table-actions .btn {
+            padding: 6px 10px;
+            font-size: 0.8rem;
+        }
+
+        /* Pagination */
+        /* Pagination Customization */
+        .pagination-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .pagination-info {
+            color: #6c757d;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination-info i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .pagination-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pagination-controls button {
+            padding: 8px 14px;
+            font-weight: 500;
+        }
+
+        .pagination-controls button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .page-info {
+            background: linear-gradient(135deg, #e7f1ff 0%, #f0f8ff 100%);
+            padding: 8px 16px;
+            border-radius: 6px;
+            border-left: 3px solid var(--primary-color);
+            font-weight: 600;
+            color: var(--primary-color);
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .pagination-stats {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-item i {
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .stat-item strong {
+            color: #212529;
+        }
+
+        .stat-item span {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Items Per Page Select */
+        .form-select-sm {
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 4px 8px;
+            font-size: 0.9rem;
+            background-color: white;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-select-sm:hover {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+        }
+
+        .form-select-sm:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+            outline: none;
+        }
+
+        .filter-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            margin-bottom: 25px;
+        }
+
+        .filter-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #212529;
+            font-size: 0.95rem;
+        }
+
+        .form-control {
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+            padding: 10px 12px;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.1);
+        }
+
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styling */
+        .modal-header {
+            background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+            color: white;
+            border: none;
+            padding: 20px;
+        }
+
+        .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+
+        .modal-header .btn-close {
+            filter: brightness(0) invert(1);
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .modal-body .form-group {
+            margin-bottom: 18px;
+        }
+
+        .modal-body .form-control {
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .modal-footer {
+            padding: 15px 25px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Alert Styling */
+        .alert {
+            border: none;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            font-weight: 500;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .alert-success {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            color: #155724;
+            border-left: 4px solid #28a745;
+        }
+
+        .alert-danger {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            color: #721c24;
+            border-left: 4px solid #dc3545;
+        }
+
+        .alert-warning {
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* Loading State */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #6c757d;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state p {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .table {
+                font-size: 0.85rem;
+            }
+
+            .table thead th, .table tbody td {
+                padding: 10px 8px;
+            }
+
+            .table-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .product-title {
+                max-width: 150px;
+            }
+
+            .pagination-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+            .action-bar {
+                padding: 15px;
+            }
+
+            .search-card {
+                padding: 15px;
+            }
+        }
+
+        /* Utility Classes */
+        .text-muted-custom {
+            color: #6c757d !important;
+        }
+
+        .shadow-sm-custom {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06) !important;
+        }
+
+        .no-scroll-table {
+            overflow-x: auto;
+        }
+
+        /* ===== MODAL STYLING ===== */
+
+        /* Modal General */
+        .modal-content {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            position: relative;
+            padding: 1.5rem;
+        }
+
+        .modal-header h5 {
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        /* Gradient animation */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .bg-gradient {
+            background-size: 200% 200%;
+        }
+
+        /* Modal Body */
+        .modal-body {
+            background: #fff;
+        }
+
+        /* Form Controls Enhanced */
+        .form-control,
+        .form-control-lg,
+        .form-select {
+            border: 1px solid #e0e0e0;
+            transition: all 0.3s ease;
+            background-color: #fff;
+        }
+
+        .form-control:focus,
+        .form-control-lg:focus,
+        .form-select:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
+            background-color: #fff;
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+            opacity: 0.7;
+        }
+
+        .form-label {
+            color: #212529;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-label i {
+            color: var(--primary-color);
+        }
+
+        /* Input Group */
+        .input-group-text {
+            border: 1px solid #e0e0e0;
+            color: #495057;
+            font-weight: 600;
+        }
+
+        /* Modal Buttons */
+        .modal-footer .btn {
+            transition: all 0.3s ease;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+        }
+
+        .modal-footer .btn-primary {
+            background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);
+            border: none;
+        }
+
+        .modal-footer .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(13, 110, 253, 0.35);
+        }
+
+        .modal-footer .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 193, 7, 0.35);
+        }
+
+        .modal-footer .btn-light {
+            background: white;
+            color: #495057;
+        }
+
+        .modal-footer .btn-light:hover {
+            background: #f8f9fa;
+            color: #212529;
+        }
+
+        /* Modal Animation */
+        .modal.fade .modal-dialog {
+            transition: all 0.3s ease;
+            transform: translateY(30px);
+            opacity: 0;
+        }
+
+        .modal.show .modal-dialog {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        /* Product Modal - Image Preview */
+        #imagePreview {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        #previewImg {
+            transition: transform 0.3s ease;
+        }
+
+        #imagePreview:hover #previewImg {
+            transform: scale(1.05);
+        }
+
+        /* Detail Modal - Badge Styles */
+        .detail-badge {
+            background: #e7f1ff;
+            color: #0d6efd;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+        }
+
+        /* Detail Modal - Info Layout */
+        .detail-info-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-info-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #6c757d;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .detail-label i {
+            margin-right: 6px;
+        }
+
+        .detail-value {
+            font-weight: 500;
+            color: #212529;
+            font-size: 1.05rem;
+        }
+
+        /* Responsive Modal */
+        @media (max-width: 768px) {
+            .modal-body {
+                padding: 1rem;
+            }
+
+            .modal-xl {
+                max-width: 90%;
+            }
+
+            .modal-lg {
+                max-width: 90%;
+            }
+
+            .modal-header {
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 1rem;
+            }
+
+            .modal-header .btn-close {
+                position: absolute;
+                top: 1rem;
+                right: 1rem;
+            }
+
+            .modal-header h5 {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+            }
+
+            .modal-header small {
+                font-size: 0.8rem;
+            }
+
+            .col-lg-7,
+            .col-lg-5 {
+                padding: 15px !important;
+            }
+
+            .modal-footer {
+                gap: 10px;
+            }
+
+            .modal-footer .btn {
+                padding: 0.6rem 1rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        /* Modal Focus Enhancement */
+        .modal.fade {
+            backdrop-filter: blur(2px);
+        }
+
+        .modal-backdrop {
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-box2-heart"></i> Quản Lý Sản Phẩm
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <span class="nav-link" id="totalProductsNav">
+                            <i class="bi bi-graph-up"></i> Tổng: <span id="navTotal">0</span> sản phẩm
+                        </span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Alert Message -->
+        <div id="alertMessage"></div>
+
+        <!-- Header Section -->
+        <div class="header-section">
+            <h1 class="page-title">
+                <i class="bi bi-shop"></i> Danh Sách Sản Phẩm
+            </h1>
+            <p class="page-subtitle">Quản lý, tìm kiếm và cập nhật thông tin sản phẩm</p>
+        </div>
+
+        <!-- Action Bar -->
+        <div class="action-bar">
+            <div class="action-bar-title"><i class="bi bi-sliders"></i> Công Cụ Quản Lý</div>
+            <div class="col-md-4 col-lg-6">
+                    <div class="search-card">
+                        <div class="search-card-title"><i class="bi bi-lightning"></i> Hành Động Nhanh</div>
+                        <div class="d-flex gap-2 flex-wrap">
+                            <button class="btn btn-success" id="addProductBtn" data-bs-toggle="modal" data-bs-target="#productModal">
+                                <i class="bi bi-plus-circle"></i> Thêm Sản Phẩm
+                            </button>
+                            <button class="btn btn-primary" id="loadAllBtn">
+                                <i class="bi bi-arrow-clockwise"></i> Tải Tất Cả
+                            </button>
+                            <button class="btn btn-info" id="exportCsvBtn">
+                                <i class="bi bi-file-earmark-spreadsheet"></i> Export CSV
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            <div class="row g-3">
+                <!-- Search by Title -->
+                <div class="col-md-4 col-lg-3">
+                    <div class="search-card">
+                        <div class="search-card-title"><i class="bi bi-type"></i> Tìm Theo Tiêu Đề</div>
+                        <input type="text" class="form-control" id="searchTitle" placeholder="Nhập tiêu đề sản phẩm" autocomplete="off">
+                    </div>
+                </div>
+
+                <!-- Search by ID -->
+                <div class="col-md-4 col-lg-3">
+                    <div class="search-card">
+                        <div class="search-card-title"><i class="bi bi-search"></i> Tìm Theo ID</div>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchId" placeholder="Nhập ID sản phẩm" autocomplete="off">
+                            <button class="btn btn-primary" type="button" id="searchBtn">
+                                <i class="bi bi-search"></i> Tìm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search by Slug -->
+                <div class="col-md-4 col-lg-3">
+                    <div class="search-card">
+                        <div class="search-card-title"><i class="bi bi-tag"></i> Tìm Theo Slug</div>
+                        <div class="input-group">
+                            <input type="text" class="form-control" id="searchSlug" placeholder="Nhập slug sản phẩm" autocomplete="off">
+                            <button class="btn btn-primary" type="button" id="searchSlugBtn">
+                                <i class="bi bi-search"></i> Tìm
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Products Table -->
+        <div class="table-container">
+            <div class="table-responsive">
+                <table class="table" id="productsTable">
+                    <thead>
+                        <tr>
+                            <th style="width: 8%"><i class="bi bi-hash"></i> ID</th>
+                            <th style="width: 28%; cursor: pointer;" class="sortable-header" id="sortTitle">
+                                <i class="bi bi-file-text"></i> Tiêu Đề 
+                                <i class="bi bi-arrow-down-up sort-icon"></i>
+                            </th>
+                            <th style="width: 12%; cursor: pointer;" class="sortable-header" id="sortPrice">
+                                <i class="bi bi-cash"></i> Giá 
+                                <i class="bi bi-arrow-down-up sort-icon"></i>
+                            </th>
+                            <th style="width: 15%"><i class="bi bi-tag"></i> Danh Mục</th>
+                            <th style="width: 12%"><i class="bi bi-image"></i> Hình Ảnh</th>
+                            <th style="width: 25%"><i class="bi bi-gear"></i> Hành Động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsBody">
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty-state">
+                                    <i class="bi bi-hourglass-split"></i>
+                                    <p>Đang tải dữ liệu...</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <!-- Pagination Controls -->
+        <div class="pagination-container">
+            <div class="pagination-controls">
+                <button class="btn btn-outline-primary" id="prevBtn" title="Trang trước">
+                    <i class="bi bi-chevron-left"></i> Trước
+                </button>
+                <div class="page-info" id="pageInfo">Trang 1</div>
+                <button class="btn btn-outline-primary" id="nextBtn" title="Trang tiếp theo">
+                    Tiếp <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+            <div class="pagination-stats">
+                <div class="stat-item">
+                    <i class="bi bi-eye"></i>
+                    <strong>Hiển thị mỗi trang:</strong>
+                    <select class="form-select form-select-sm" id="itemsPerPage" style="width: 70px; display: inline-block; margin-left: 8px;">
+                        <option value="5">5</option>
+                        <option value="10" selected>10</option>
+                        <option value="20">20</option>
+                    </select>
+                </div>
+
+                <div class="stat-item">
+                    <i class="bi bi-box2"></i>
+                    <strong>Hiển thị:</strong>
+                    <span id="displayedCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="bi bi-list-ul"></i>
+                    <strong>Tổng cộng:</strong>
+                    <span id="totalCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <i class="bi bi-percent"></i>
+                    <strong>Tiến độ:</strong>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <!-- Product Modal (Create/Edit) -->
+    <div class="modal fade" id="productModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-gradient border-0" style="background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%);">
+                    <div>
+                        <h5 class="modal-title text-white" id="modalTitle" style="font-weight: 700; font-size: 1.3rem;">
+                            <i class="bi bi-plus-circle me-2"></i>Quản Lý Sản Phẩm
+                        </h5>
+                        <small class="text-white-50">Tạo hoặc chỉnh sửa thông tin sản phẩm</small>
+                    </div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="row g-0">
+                        <!-- Form Left -->
+                        <div class="col-lg-7 p-4">
+                            <input type="hidden" id="productId">
+
+                            <!-- Tiêu Đề -->
+                            <div class="mb-4">
+                                <label for="productTitle" class="form-label fw-600 text-dark mb-2">
+                                    <i class="bi bi-type text-primary me-2"></i>Tiêu Đề Sản Phẩm <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control form-control-lg" id="productTitle" 
+                                       placeholder="Nhập tiêu đề sản phẩm..." required
+                                       style="border-radius: 8px; border: 1px solid #e0e0e0;">
+                            </div>
+
+                            <!-- Giá & Danh Mục -->
+                            <div class="row g-3 mb-4">
+                                <div class="col-md-6">
+                                    <label for="productPrice" class="form-label fw-600 text-dark mb-2">
+                                        <i class="bi bi-cash-coin text-success me-2"></i>Giá <span class="text-danger">*</span>
+                                    </label>
+                                    <div class="input-group input-group-lg">
+                                        <span class="input-group-text bg-light border-1">$</span>
+                                        <input type="number" class="form-control" id="productPrice" 
+                                               placeholder="0.00" step="0.01" min="0" required
+                                               style="border-radius: 0 8px 8px 0; border: 1px solid #e0e0e0;">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="productCategoryId" class="form-label fw-600 text-dark mb-2">
+                                        <i class="bi bi-tag text-warning me-2"></i>ID Danh Mục <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="number" class="form-control form-control-lg" id="productCategoryId" 
+                                           placeholder="Danh mục ID..." required
+                                           style="border-radius: 8px; border: 1px solid #e0e0e0;">
+                                </div>
+                            </div>
+
+                            <!-- Mô Tả -->
+                            <div class="mb-4">
+                                <label for="productDescription" class="form-label fw-600 text-dark mb-2">
+                                    <i class="bi bi-file-text text-info me-2"></i>Mô Tả <span class="text-muted">(tùy chọn)</span>
+                                </label>
+                                <textarea class="form-control" id="productDescription" 
+                                          placeholder="Nhập mô tả chi tiết sản phẩm..." rows="4"
+                                          style="border-radius: 8px; border: 1px solid #e0e0e0; resize: vertical;"></textarea>
+                            </div>
+
+                            <!-- Hình Ảnh -->
+                            <div class="mb-3">
+                                <label for="productImage" class="form-label fw-600 text-dark mb-2">
+                                    <i class="bi bi-image text-danger me-2"></i>URL Hình Ảnh <span class="text-muted">(tùy chọn)</span>
+                                </label>
+                                <input type="url" class="form-control form-control-lg" id="productImage" 
+                                       placeholder="https://example.com/image.jpg"
+                                       style="border-radius: 8px; border: 1px solid #e0e0e0;">
+                                <small class="text-muted d-block mt-2">
+                                    <i class="bi bi-info-circle me-1"></i>Để trống để dùng hình mặc định
+                                </small>
+                            </div>
+                        </div>
+
+                        <!-- Preview Right -->
+                        <div class="col-lg-5 bg-light p-4" style="border-left: 1px solid #e0e0e0;">
+                            <div class="text-center">
+                                <label class="form-label fw-600 text-dark mb-3 d-block">
+                                    <i class="bi bi-eye me-2"></i>Xem Trước
+                                </label>
+                                <div id="imagePreview" style="display: none; background: white; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                    <img id="previewImg" src="" alt="Preview" 
+                                         style="max-width: 100%; max-height: 300px; height: auto; border-radius: 8px; object-fit: contain;">
+                                </div>
+                                <div id="noPreview" style="display: block; text-align: center; padding: 60px 20px; color: #999;">
+                                    <i class="bi bi-image" style="font-size: 3rem; opacity: 0.3; display: block; margin-bottom: 10px;"></i>
+                                    <p class="text-muted mb-0">Nhập URL để xem trước</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top p-3" style="border-top: 1px solid #e0e0e0;">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border: 1px solid #ddd;">
+                        <i class="bi bi-x-circle me-2"></i>Hủy Bỏ
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveProductBtn" style="padding: 8px 24px; font-weight: 600;">
+                        <i class="bi bi-check-circle me-2"></i>Lưu Thay Đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Related Products Modal -->
+    <div class="modal fade" id="relatedModal" tabindex="-1">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">
+                        <i class="bi bi-link"></i> Sản Phẩm Liên Quan
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="table-container">
+                        <div class="table-responsive">
+                            <table class="table" id="relatedTable">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 10%"><i class="bi bi-hash"></i> ID</th>
+                                        <th style="width: 40%"><i class="bi bi-file-text"></i> Tiêu Đề</th>
+                                        <th style="width: 20%"><i class="bi bi-cash"></i> Giá</th>
+                                        <th style="width: 30%"><i class="bi bi-tag"></i> Danh Mục</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="relatedBody">
+                                    <tr>
+                                        <td colspan="4">
+                                            <div class="empty-state" style="padding: 30px;">
+                                                <i class="bi bi-hourglass-split"></i>
+                                                <p>Đang tải...</p>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <!-- Detail Modal -->
+    <div class="modal fade" id="detailModal" tabindex="-1" data-bs-backdrop="static">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-gradient border-0" style="background: linear-gradient(135deg, #0dcaf0 0%, #0da5c0 100%);">
+                    <h5 class="modal-title text-white" style="font-weight: 700; font-size: 1.3rem;">
+                        <i class="bi bi-info-circle me-2"></i>Chi Tiết Sản Phẩm
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-4">
+                        <!-- Image Section -->
+                        <div class="col-md-5">
+                            <div style="background: linear-gradient(135deg, #f5f7fa 0%, #f0f4f8 100%); border-radius: 12px; padding: 20px; text-align: center; height: 100%;">
+                                <img id="detailImage" src="" alt="Product" 
+                                     style="max-width: 100%; max-height: 320px; height: auto; border-radius: 8px; object-fit: contain; box-shadow: 0 4px 12px rgba(0,0,0,0.1);">
+                            </div>
+                        </div>
+                        
+                        <!-- Info Section -->
+                        <div class="col-md-7">
+                            <!-- ID -->
+                            <div class="mb-4 pb-3" style="border-bottom: 1px solid #e0e0e0;">
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span style="background: #e7f1ff; color: #0d6efd; padding: 6px 12px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;">
+                                        ID: <span id="detailId">-</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <!-- Title -->
+                            <div class="mb-4">
+                                <h6 class="text-muted fw-500 mb-2"><i class="bi bi-file-text text-primary me-2"></i>Tiêu Đề</h6>
+                                <h5 id="detailTitle" class="text-dark fw-700 mb-0">-</h5>
+                            </div>
+
+                            <!-- Price -->
+                            <div class="mb-4">
+                                <h6 class="text-muted fw-500 mb-2"><i class="bi bi-cash-coin text-success me-2"></i>Giá</h6>
+                                <div style="font-size: 1.8rem; color: #198754; font-weight: 700;" id="detailPrice">-</div>
+                            </div>
+
+                            <!-- Category -->
+                            <div class="mb-4">
+                                <h6 class="text-muted fw-500 mb-2"><i class="bi bi-tag text-warning me-2"></i>Danh Mục</h6>
+                                <span style="background: #fff3cd; color: #856404; padding: 6px 12px; border-radius: 6px; display: inline-block; font-weight: 500;" id="detailCategory">-</span>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-0">
+                                <h6 class="text-muted fw-500 mb-2"><i class="bi bi-file-earmark-text text-info me-2"></i>Mô Tả</h6>
+                                <p id="detailDescription" class="text-dark mb-0" style="line-height: 1.6; color: #495057;">
+                                    -
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light border-top p-3" style="border-top: 1px solid #e0e0e0;">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal" style="border: 1px solid #ddd;">
+                        <i class="bi bi-x-circle me-2"></i>Đóng
+                    </button>
+                    <button type="button" class="btn btn-warning" id="editFromDetailBtn" style="font-weight: 600;">
+                        <i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
